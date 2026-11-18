@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AdminWarningManager } from '../../components/admin/AdminWarningManager.tsx';
 import { AdminUserQuickActions } from '../../components/admin/actions/AdminUserQuickActions.tsx';
+import { AdminEconomyControl } from '../../components/admin/control/AdminEconomyControl.tsx';
 import { AdminForcedTitleControl } from '../../components/admin/control/AdminForcedTitleControl.tsx';
 import { AdminTimeModifierControl } from '../../components/admin/control/AdminTimeModifierControl.tsx';
 import type { DurationUnit } from '../../components/admin/adminPanelTypes.ts';
@@ -286,6 +287,11 @@ const AdminUserPageContent = () => {
 
                     <div className={styles.actionGroup}>
                         <AdminUserQuickActions
+                            selectedUser={user}
+                            onUpdateModifiers={updateUserModifiers}
+                        />
+
+                        <AdminEconomyControl
                             selectedUser={user}
                             onUpdateModifiers={updateUserModifiers}
                         />
