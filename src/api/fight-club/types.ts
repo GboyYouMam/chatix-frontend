@@ -15,7 +15,10 @@ export interface FightUpdatePayload {
     matchId: string;
     hp: Record<string, number>;
     combo: Record<string, number>;
-    prompt: FightPrompt;
+    // Each player has their own prompt stream, keyed by user id.
+    prompts: Record<string, FightPrompt>;
+    attackerId?: string;
+    isCrit?: boolean;
 }
 
 export interface FightPrompt {
@@ -36,8 +39,10 @@ export interface FightState {
 
 export interface FightStartPayload {
     matchId: string;
-    prompt: FightPrompt;
+    prompts: Record<string, FightPrompt>;
 }
+
+export type HitSource = 'key' | 'touch';
 
 export interface FightGameOverPayload {
     winnerId: string;

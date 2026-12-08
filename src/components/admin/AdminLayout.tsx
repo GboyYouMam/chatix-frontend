@@ -8,6 +8,7 @@ const links = [
     ['rooms', `${PATH.admin.adminDashboard}#rooms`],
     ['messages', PATH.admin.adminMessagePanel],
     ['audit', `${PATH.admin.adminDashboard}#audit`],
+    ['fight logs', PATH.admin.adminFightLogs],
 ] as const;
 
 export function AdminLayout() {

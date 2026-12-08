@@ -110,10 +110,11 @@ export const useFightDuelSocket = ({
                 status: matchState.status === 'fighting' ? 'fighting' : 'waiting',
             }),
         );
-        socket.on('fight:start', ({ prompt }: FightStartPayload) => {
+        socket.on('fight:start', ({ prompts }: FightStartPayload) => {
+            const prompt = userId ? prompts[userId] : undefined;
             setDuel({
-                currentKey: prompt.key,
-                promptId: prompt.promptId,
+                currentKey: prompt?.key ?? '',
+                promptId: prompt?.promptId ?? '',
                 status: 'fighting',
                 error: null,
                 lastHit: 'The bell rang. Press the key before your aura files a complaint.',
@@ -121,14 +122,19 @@ export const useFightDuelSocket = ({
         });
         socket.on('fight:update', (payload: FightUpdatePayload) => {
             const opponentId = Object.keys(payload.hp).find((id) => id !== userId);
+            const prompt = userId ? payload.prompts[userId] : undefined;
             setDuel({
                 p1Hp: userId ? (payload.hp[userId] ?? 0) : 0,
                 p2Hp: opponentId ? (payload.hp[opponentId] ?? 0) : 0,
                 p1Combo: userId ? (payload.combo[userId] ?? 0) : 0,
                 p2Combo: opponentId ? (payload.combo[opponentId] ?? 0) : 0,
-                currentKey: payload.prompt.key,
-                promptId: payload.prompt.promptId,
-                lastHit: 'Hit landed. Looksmaxxing department approved.',
+                ...(prompt ? { currentKey: prompt.key, promptId: prompt.promptId } : {}),
+                lastHit:
+                    payload.attackerId === userId
+                        ? payload.isCrit
+                            ? 'CRIT. Looksmaxxing department is in shambles.'
+                            : 'Hit landed. Looksmaxxing department approved.'
+                        : 'You got clipped. Keep typing, your key is still yours.',
             });
         });
         socket.on('fight:stun', ({ stunDuration }: { stunDuration: number }) => {

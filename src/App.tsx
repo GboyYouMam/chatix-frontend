@@ -134,6 +134,14 @@ const router = createBrowserRouter([
                                     return { Component: AdminMessagesPage };
                                 },
                             },
+                            {
+                                path: PATH.admin.adminFightLogs,
+                                lazy: async () => {
+                                    const { AdminFightLogsPage } =
+                                        await import('./pages/Admin/AdminFightLogsPage.tsx');
+                                    return { Component: AdminFightLogsPage };
+                                },
+                            },
                         ],
                     },
                 ],

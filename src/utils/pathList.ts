@@ -33,6 +33,7 @@ const PATH_PATTERNS = {
         adminUserPanel: '/admin/users/:userId',
         adminRoomPanel: '/admin/rooms/:roomId',
         adminMessagePanel: '/admin/messages',
+        adminFightLogs: '/admin/fight-logs',
     },
 } as const;
 
