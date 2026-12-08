@@ -50,11 +50,12 @@ const initialDuel: DuelState = {
     lastHit: 'Waiting for Project Mayhem to ring the bell.',
 };
 
-// Removed stale mock data.
+export const STAKE_SLIDER_MAX = 10_000;
+
 export const useFightClubStore = create<FightClubState>((set) => ({
     challenges: [],
     stakeFilter: 'all',
-    maxStake: 5000, // UI slider maximum.
+    maxStake: STAKE_SLIDER_MAX, // Top of the slider means "no upper limit".
     minStake: 1, // Default minimum.
     duel: initialDuel,
     setStakeFilter: (stakeFilter) => set({ stakeFilter }),

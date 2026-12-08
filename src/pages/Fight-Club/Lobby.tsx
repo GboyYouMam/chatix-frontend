@@ -13,6 +13,7 @@ export const Lobby = () => {
     const {
         user,
         filteredChallenges,
+        hasChallenges,
         stakeFilter,
         minStake,
         maxStake,
@@ -29,7 +30,12 @@ export const Lobby = () => {
 
     return (
         <div className={styles.layout}>
-            <img className={`${styles.backgroundImage} ${styles.lobbyBackdrop}`} src={lobbyBackdrop} alt="" aria-hidden="true" />
+            <img
+                className={`${styles.backgroundImage} ${styles.lobbyBackdrop}`}
+                src={lobbyBackdrop}
+                alt=""
+                aria-hidden="true"
+            />
             <FightLobbyHeader user={user} onCreate={openModal} onRooms={goRooms} />
 
             <main className={styles.hero}>
@@ -55,12 +61,15 @@ export const Lobby = () => {
                         <FightChallengeCard
                             key={challenge.id}
                             challenge={challenge}
+                            isOwn={challenge.creatorId === user?.id}
                             onStart={startDuel}
                         />
                     ))}
                     {filteredChallenges.length === 0 && (
                         <div className={styles.empty}>
-                            No duels survived the filter. Lower the standards, king.
+                            {hasChallenges
+                                ? 'No duels survived the filter. Lower the standards, king.'
+                                : 'Nobody is looking for a fight right now. Start one.'}
                         </div>
                     )}
                 </main>

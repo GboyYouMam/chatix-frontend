@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore.ts';
-import { useFightClubStore } from '../../store/fightClubStore.ts';
+import { STAKE_SLIDER_MAX, useFightClubStore } from '../../store/fightClubStore.ts';
 import { PATH } from '../../utils/pathList.ts';
 import type { FightChallenge } from '../../api/fight-club/types.ts';
 import { useFightLobbySocket } from './useFightClubSocket.ts';
@@ -21,7 +21,7 @@ export const useFightLobby = () => {
     const setChallenges = useFightClubStore((state) => state.setChallenges);
     const removeChallenge = useFightClubStore((state) => state.removeChallenge);
     const startDuel = useCallback(
-        (challenge: FightChallenge) => {
+        (challenge: Pick<FightChallenge, 'id'>) => {
             const params = new URLSearchParams({ matchId: challenge.id });
             navigate(PATH.fightClub.href.duel(params));
         },
@@ -45,7 +45,8 @@ export const useFightLobby = () => {
                 return (
                     stakeMatches &&
                     challenge.stakeAmount >= minStake &&
-                    challenge.stakeAmount <= maxStake
+                    // Stakes go far above the slider, so its top means "any".
+                    (maxStake >= STAKE_SLIDER_MAX || challenge.stakeAmount <= maxStake)
                 );
             }),
         [challenges, maxStake, minStake, stakeFilter],
@@ -54,6 +55,7 @@ export const useFightLobby = () => {
     return {
         user,
         filteredChallenges,
+        hasChallenges: challenges.length > 0,
         stakeFilter,
         minStake,
         maxStake,

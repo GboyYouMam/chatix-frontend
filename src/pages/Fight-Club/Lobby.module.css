@@ -647,3 +647,30 @@
         transform: none;
     }
 }
+
+.searching {
+    color: var(--primary);
+}
+
+.searching::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+    animation: searchingPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes searchingPulse {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .searching::before {
+        animation: none;
+    }
+}
