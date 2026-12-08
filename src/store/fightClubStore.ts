@@ -36,9 +36,13 @@ interface FightClubState {
     resetDuel: () => void;
 }
 
+export const STAKE_SLIDER_MAX = 10_000;
+// Must match MAX_HP in the backend's fight-prompt.ts.
+export const MAX_HP = 40;
+
 const initialDuel: DuelState = {
-    p1Hp: 30,
-    p2Hp: 30,
+    p1Hp: MAX_HP,
+    p2Hp: MAX_HP,
     p1Combo: 0,
     p2Combo: 0,
     currentKey: '',
@@ -49,8 +53,6 @@ const initialDuel: DuelState = {
     error: null,
     lastHit: 'Waiting for Project Mayhem to ring the bell.',
 };
-
-export const STAKE_SLIDER_MAX = 10_000;
 
 export const useFightClubStore = create<FightClubState>((set) => ({
     challenges: [],
