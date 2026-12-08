@@ -35,6 +35,11 @@ export const AdminFightLogsPage = () => {
 
             <section className={styles.panel}>
                 <h2 className={styles.panelTitle}>Download everything</h2>
+                <p className={styles.note}>
+                    The full dataset is one file with every key press of every logged match, plus
+                    ready-made analysis columns (hand, keyboard row, score state, clean-sample
+                    flag). The summaries are the same data already aggregated.
+                </p>
                 <label className={styles.toggle}>
                     <input
                         type="checkbox"
@@ -50,7 +55,7 @@ export const AdminFightLogsPage = () => {
                         disabled={downloading || rows.length === 0}
                         onClick={() => void download({ kind: 'raw' }, excel)}
                     >
-                        All key presses
+                        Full dataset (one CSV)
                     </button>
                     <button
                         className={styles.button}
