@@ -11,6 +11,19 @@ export const AdminRoomStatus = {
 } as const;
 export type AdminRoomStatus = (typeof AdminRoomStatus)[keyof typeof AdminRoomStatus];
 
+export interface FightLogMatch {
+    matchId: string;
+    startedAt: string;
+    endedAt: string;
+    presses: number;
+    hits: number;
+    meanHitReactionMs: number | null;
+    players: string[];
+}
+
+export type FightLogExport =
+    { kind: 'raw'; matchId?: string } | { kind: 'summary'; by: 'player' | 'symbol' };
+
 export interface PaginationMeta {
     page: number;
     limit: number;

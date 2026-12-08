@@ -1,5 +1,5 @@
 import { api } from '../client.ts';
-import type { UpdateModifiersPayload } from './types.ts';
+import type { FightLogExport, FightLogMatch, UpdateModifiersPayload } from './types.ts';
 
 export const adminApi = {
     getUser: async <T>(userId: string): Promise<T> =>
@@ -23,6 +23,19 @@ export const adminApi = {
         api
             .post(`/admin/users/${encodeURIComponent(userId)}/warnings`, { reason })
             .then((response) => response.data),
+
+    getFightLogMatches: async () =>
+        (await api.get<FightLogMatch[]>('/admin/fight-logs/matches')).data,
+
+    // The export needs the auth header, so it is fetched as a blob instead of
+    // being a plain link.
+    downloadFightLogs: async (target: FightLogExport, excel: boolean) => {
+        const path = target.kind === 'raw' ? 'export.csv' : 'summary.csv';
+        const params =
+            target.kind === 'raw' ? { matchId: target.matchId, excel } : { by: target.by, excel };
+        return (await api.get<Blob>(`/admin/fight-logs/${path}`, { params, responseType: 'blob' }))
+            .data;
+    },
 
     revokeWarning: (userId: string, warningId: string) =>
         api

@@ -39,7 +39,7 @@ export const Duel = () => {
                     promptId={duel.promptId}
                     correct={duel.currentKey}
                     disabled={duel.status !== 'fighting' || !duel.promptId}
-                    onPress={hit}
+                    onPress={(key) => hit(key, 'touch')}
                 />
                 <DuelPlayerPanel {...players.enemy} align="right" />
             </main>
