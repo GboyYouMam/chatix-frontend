@@ -9,7 +9,7 @@ import type {
     FightUpdatePayload,
     StakeType,
 } from '../../api/fight-club/types.ts';
-import type { DuelState } from '../../store/fightClubStore.ts';
+import { useFightClubStore, type DuelState } from '../../store/fightClubStore.ts';
 
 type LobbySocketOptions = {
     token: string | null;
@@ -17,7 +17,7 @@ type LobbySocketOptions = {
     addChallenge: (challenge: FightChallenge) => void;
     setChallenges: (challenges: FightChallenge[]) => void;
     removeChallenge: (matchId: string) => void;
-    startDuel: (challenge: FightChallenge) => void;
+    startDuel: (challenge: Pick<FightChallenge, 'id'>) => void;
 };
 
 export const useFightLobbySocket = ({
@@ -49,6 +49,10 @@ export const useFightLobbySocket = ({
         });
         socket.on('fight:challenge_removed', ({ matchId }: { matchId: string }) =>
             removeChallenge(matchId),
+        );
+        // Someone accepted our challenge while we were browsing the lobby.
+        socket.on('fight:opponent_joined', ({ matchId }: { matchId: string }) =>
+            startDuel({ id: matchId }),
         );
 
         return () => {
@@ -158,7 +162,16 @@ export const useFightDuelSocket = ({
         socket.on('fight:rage_quit', ({ message }: { message?: string }) =>
             setDuel({ lastHit: message ?? 'Opponent rage quit.' }),
         );
-        socket.on('fight:error', (payload) => setDuel({ error: getMessage(payload) }));
+        // The result could not be saved and the server dropped the match.
+        socket.on('fight:error', (payload) =>
+            setDuel({ status: 'cancelled', currentKey: '', error: getMessage(payload) }),
+        );
+        // A rejected join (match gone, fight full) would otherwise wait forever.
+        socket.on('exception', (payload) => {
+            if (useFightClubStore.getState().duel.status === 'waiting') {
+                setDuel({ status: 'cancelled', error: getMessage(payload) });
+            }
+        });
         socket.on('connect_error', (error) => setDuel({ error: error.message }));
 
         return () => {

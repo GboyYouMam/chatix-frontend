@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import clsx from 'clsx';
 import type { StakeFilter } from '../../api/fight-club/types.ts';
+import { STAKE_SLIDER_MAX } from '../../store/fightClubStore.ts';
 import styles from '../../pages/Fight-Club/Lobby.module.css';
 
 interface FightLobbyFiltersProps {
@@ -60,7 +61,7 @@ export const FightLobbyFilters = memo(
             </section>
 
             <section className={styles.panel}>
-                <h2>Max stake</h2>
+                <h2>Max stake{maxStake >= STAKE_SLIDER_MAX && ' (no limit)'}</h2>
                 <input
                     type="range"
                     min="1"
